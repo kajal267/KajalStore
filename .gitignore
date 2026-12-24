@@ -1,0 +1,25 @@
+```gitignore
+# IntelliJ
+.idea/
+*.iml
+
+# Java / Spring Boot
+**/target/
+*.class
+
+# React / Node
+**/node_modules/
+**/dist/
+
+# Uploaded product images
+/uploads/
+
+# Environment and private configuration
+.env
+.env.*
+**/application-local.properties
+
+# Operating system
+.DS_Store
+Thumbs.db
+```

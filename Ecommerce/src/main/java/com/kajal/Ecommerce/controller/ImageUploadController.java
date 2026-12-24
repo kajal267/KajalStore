@@ -63,7 +63,7 @@ public class ImageUploadController {
                 );
             }
 
-            Path directory = Paths.get(uploadDirectory)
+            Path directory = Paths.get(uploadDirectory, "products")
                     .toAbsolutePath()
                     .normalize();
 

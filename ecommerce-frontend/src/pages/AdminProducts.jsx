@@ -100,54 +100,83 @@ function AdminProducts() {
         setMessage("");
     };
 
+
     const handleSubmit = async (e) => {
         e.preventDefault();
 
         setSaving(true);
         setError("");
         setMessage("");
-        const uploadedImageUrl = await uploadImage();
-
-        const requestData = {
-            name: form.name.trim(),
-            description: form.description,
-            price: Number(form.price),
-            stockQuantity: Number(form.stockQuantity),
-            imageUrl: uploadedImageUrl,
-            categoryId: Number(form.categoryId)
-        };
 
         try {
+            if (!form.categoryId) {
+                setError("Please select a category.");
+                return;
+            }
+
+            // Upload image if selected
+            const uploadedImageUrl = await uploadImage();
+
+            const requestData = {
+                name: form.name.trim(),
+                description: form.description,
+                price: Number(form.price),
+                stockQuantity: Number(form.stockQuantity),
+                imageUrl: uploadedImageUrl,
+                categoryId: Number(form.categoryId)
+            };
+
+            console.log("Sending product data:", requestData);
+
             if (editingId) {
-                await api.put(`/products/${editingId}`, requestData);
+                const response = await api.put(
+                    `/products/${editingId}`,
+                    requestData
+                );
+
+                console.log("Update response:", response.data);
                 setMessage("Product updated successfully!");
+
             } else {
-                await api.post("/products", requestData);
+                const response = await api.post(
+                    "/products",
+                    requestData
+                );
+
+                console.log("Create response:", response.data);
                 setMessage("Product added successfully!");
             }
 
+            // Clear form
             setForm(emptyForm);
             setEditingId(null);
             setSelectedImage(null);
             setImagePreview("");
 
+            // Reload products
             const response = await api.get("/products");
-            setProducts(response.data);
 
+            setProducts(
+                Array.isArray(response.data) ? response.data : []
+            );
 
         } catch (err) {
+            console.error("PRODUCT SAVE ERROR:", err);
+            console.error("STATUS:", err.response?.status);
+            console.error("BACKEND RESPONSE:", err.response?.data);
 
-                setError(
-                    err.response?.data?.message ||
-                    "Unable to save product. Please check the details."
-                );
-
+            setError(
+                err.response?.data?.message ||
+                err.response?.data?.error ||
+                err.message ||
+                "Unable to save product."
+            );
 
         } finally {
             setSaving(false);
         }
-
     };
+
 
     const handleDelete = async (productId) => {
         const confirmed = window.confirm(
@@ -210,10 +239,12 @@ function AdminProducts() {
         try {
             const response = await api.post(
                 "/admin/uploads/images",
-                formData
+                formData,
+
             );
 
             return response.data.imageUrl;
+
         } finally {
             setUploadingImage(false);
         }

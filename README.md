@@ -133,5 +133,41 @@ Never commit passwords, JWT secrets, or private configuration files to GitHub.
 **Database:** PostgreSQL
 
 ---
+## Application Screenshots
 
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Registration Page
+![Registration Page](screenshots/registration.png)
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Profile Page
+![Profile Page](screenshots/Profile.png)
+
+### Products Page
+![Products Page](screenshots/products.png)
+
+### Product Details
+![Product Details](screenshots/product-details.png)
+
+### Product Status
+![Shopping Cart](screenshots/order-status.png)
+
+### Rating & Comment
+![Shopping Cart](screenshots/rating-comment.png)
+
+### Shopping Cart
+![Shopping Cart](screenshots/cart.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### Admin Manage Order
+![Admin Manage Order](screenshots/manage-order.png)
+
+### Admin Manage Category
+![Admin Manage Category](screenshots/admin-category.png)
 Developed as a full-stack web development project.
